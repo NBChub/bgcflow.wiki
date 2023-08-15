@@ -124,6 +124,19 @@ Options:
   --cite TEXT         Get citation of a given pipeline.
   -h, --help          Show this message and exit.
 ```
+### Setting Resource Folder
+By default, BGCFlow will download and install necessary softwares and databases in the `resources/` folder. The location of each resources can be changed by editing the path in the `resource_path` section. This is useful, especially if you already have the databases and softwares locally. Instead of creating the resource folder, BGCFlow will generate a symlink to the existing resources.
+
+```bash
+resources_path:
+  antismash_db: resources/antismash_db
+  eggnog_db: resources/eggnog_db
+  BiG-SCAPE: resources/BiG-SCAPE
+  bigslice: resources/bigslice
+  checkm: resources/checkm
+  gtdbtk: <custom gtdbtk database path>
+```
+Other configuration is described in the Advanced Configuration page.
 
 ## Project-specific configuration
 As of BGCFlow version `>=0.4.0`, projects are now configured as a [Portable Encapsulated Project (PEP)](http://pep.databio.org/en/latest/). The project specific configuration is a `.yaml` file which can be put inside each project folder. It's function is to:
@@ -135,10 +148,26 @@ As of BGCFlow version `>=0.4.0`, projects are now configured as a [Portable Enca
 
 See [project_config.yaml](.examples/_pep_example/project_config.yaml) for an example of a PEP formatted project.
 
+### Defining project metadata
+Each project will requires a `name` and `description`. An example project PEP configuration will look like this:
 
-[`project_config.yaml`](.examples/_genome_project_example/project_config.yaml) to `TRUE` or `FALSE`:
+```yaml
+name: Lactobacillus_delbrueckii
+pep_version: 2.1.0
+description: "Lactobacillus delbrueckii 27 01 2023"
+sample_table: samples.csv
 
-## Configuring the samples table
+#### RULE CONFIGURATION ####
+# rules: set value to TRUE if you want to run the analysis or FALSE if you don't
+rules:
+  seqfu: TRUE
+  mash: TRUE
+  fastani: TRUE
+  checkm: FALSE
+```
+The `name` will be used as the project id, and should be unique for each project. The `description` should be given to provide context about the project, sample size, date of experiment, etc. The variable `pep_version` will tell BGCFlow which version of PEP is being used. Additional configuration is described in the Advanced Configuration section.
+
+### Configuring the samples table
 The variable `sample_table` (PEP) or `samples` denote the location of your `.csv` file which specifies the genomes to analyze. Note that you can name the file anything as long as you define it in the `config.yaml`.
 
 Example: `samples.csv`
@@ -163,7 +192,7 @@ Columns description:
 
 Further formatting rules are defined in the `workflow/schemas/` folder.
 
-#### 2.3 Rules: Choosing which analysis to run
+### Overriding default pipelines to run
 In each projects, you can choose which analysis to run by setting the parameter value in the [`project_config.yaml`](.examples/_genome_project_example/project_config.yaml) to `TRUE` or `FALSE`:
 ```yaml
 rules:
@@ -173,16 +202,4 @@ rules:
   seqfu: TRUE
   eggnog: FALSE
   ```
-> **TIPS** - Finding available rules with **`bgcflow_wrapper`**
->
-> ```bash
-> bgcflow pipelines --bgcflow_dir bgcflow
-> ```
-
-> **TIPS** - Find out rule description with **`bgcflow_wrapper`**
->
-> ```bash
-> bgcflow pipelines --describe bigscape --bgcflow_dir bgcflow
-> ```
-
-See [List of Configurable Features](##List-of-Configurable-Features) for more details.
+This will ignore the `pipelines` configuration set in the global configuration.
