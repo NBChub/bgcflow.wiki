@@ -28,3 +28,17 @@ Options:
                        working directory.)
   -h, --help           Show this message and exit.
 ```
+
+# Serving reports
+Once the report has been completed, we can serve the MKDocs report using `bgcflow serve --project <PROJECT NAME>`, which by default will be served in http://localhost:8001. Running `bgcflow serve` will also list the available project names.
+
+```bash
+$ bgcflow serve
+ - Use bgcflow serve --metabase to start a metabase server.
+
+ - Use bgcflow serve --project <PROJECT_NAME> to serve a specific project report.
+ - Available projects:
+    - Lactobacillus_delbrueckii
+
+ - Use bgcflow serve -h, --help for more information.
+ ```
