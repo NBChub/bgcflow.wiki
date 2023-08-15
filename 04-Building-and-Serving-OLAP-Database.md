@@ -1,0 +1,1 @@
+![Alt text]("assets/04-Building-and-Serving-OLAP-Database-00.png" "TITLE")
