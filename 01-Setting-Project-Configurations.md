@@ -1,4 +1,4 @@
-![Alt text](assets/01-Setting-Project-Configurations.png "BGCFlow Wrapper")
+![Alt text](assets/01-Setting-Project-Configurations.png "BGCFlowWrapper")
 
 ### Step 2: Configure the workflow
 Configure the workflow according to your needs by editing the files in the `config/` folder.
