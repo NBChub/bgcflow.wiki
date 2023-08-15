@@ -4,6 +4,7 @@ To load an example configuration, run this wrapper command:
 ```bash
 bgcflow init
 ```
+The above command will create a new file in `config/config.yaml`.
 > **Note**: You should run this command inside the BGCFlow directory or use the arguments `--bgcflow_dir <my BGCFlow folder>`
 
 More about the `init` command:
@@ -49,65 +50,95 @@ The global configuration is defined in the `config.yaml` under the `config` fold
 - Set up default pipelines/rules that will be run for all projects
 - Locate the `resources` path
 - Manage other settings that applies to all projects
+
+Configure the workflow according to your needs by editing the files in the `config/` folder. An example of the configuration files is provided in the `.examples` folder.
+
+### Selecting which projects to run
+Projects can be added under the `project` section of the global config file: `config/config.yaml`. Each can project can be added as a line containing a path to the project specification configuration files (the PEP file). Each line starts with "`-`" and the variable `pep` which points to a PEP config file.
+
+```yaml
+projects:
+  - pep: .examples/_pep_example/project_config.yaml
+```
+
+### Choosing default pipelines to run
+In the global config file, you can choose which analysis to run by setting the parameter value in `pipelines` section to `TRUE` or `FALSE`:
+```yaml
+pipelines:
+  bigscape: TRUE
+  mlst: TRUE
+  refseq_masher: TRUE
+  seqfu: TRUE
+  eggnog: FALSE
+  ```
+Note that this only applies to the pipelines availaible in the main workflow.
+> **TIPS** - Find available rules from the main workflow with **`bgcflow_wrapper`**
+```bash
+$ bgcflow pipelines --bgcflow_dir bgcflow
+
+Printing available rules:
+ - eggnog
+ - mash
+ - fastani
+ - automlst-wrapper
+ - roary
+ - eggnog-roary
+ - seqfu
+ - bigslice
+ - query-bigslice
+ - checkm
+ - gtdbtk
+ - prokka-gbk
+ - antismash
+ - arts
+ - deeptfactor
+ - deeptfactor-roary
+ - cblaster-genome
+ - cblaster-bgc
+ - bigscape
+```
+> **TIPS** - Find out rule description with **`bgcflow_wrapper`**
+```bash
+$ bgcflow pipelines --describe bigscape
+
+Description for bigscape:
+ - Cluster BGCs using BiG-SCAPE
+
+$ bgcflow pipelines --cite bigscape
+
+Citations for bigscape:
+- Navarro-Muñoz, J.C., Selem-Mojica, N., Mullowney, M.W. et al. A computational framework to explore large-scale biosynthetic diversity. [Nat Chem Biol 16, 60–68 (2020)](https://doi.org/10.1038/s41589-019-0400-9)
+```
+
+> More about the command:
+```bash
+$ bgcflow pipelines --help
+Usage: bgcflow pipelines [OPTIONS]
+
+  Get description of available pipelines from BGCFlow.
+
+Options:
+  --bgcflow_dir TEXT  Location of BGCFlow directory. (DEFAULT: Current working
+                      directory)
+  --describe TEXT     Get description of a given pipeline.
+  --cite TEXT         Get citation of a given pipeline.
+  -h, --help          Show this message and exit.
+```
+
 ## Project-specific configuration
-Project specific configuration is a `.yaml` file defined in a `PEP` format, and can be put inside each project folder. It's function is to:
+As of BGCFlow version `>=0.4.0`, projects are now configured as a [Portable Encapsulated Project (PEP)](http://pep.databio.org/en/latest/). The project specific configuration is a `.yaml` file which can be put inside each project folder. It's function is to:
 - Define a project id
 - Give project description and metadata
 - Locate the `samples` table containing a list of the inputs for each project
 - Add additional information for the workflow run, such as custom `taxonomic assignment` or `custom reference gene annotation`
 - Define pipelines/rules to run for a particular project. This will override and ignore the pipelines/rules defined in the global configuration.
 
-### Step 2: Configure the workflow
-Configure the workflow according to your needs by editing the files in the `config/` folder.
-
-#### 2.1 Using template example
-An example of the configuration files is provided in the `.examples` folder.
-
-If you have a fresh copy of BGCFlow, you can initiate config and examples using by copying the necessary files to `config/` folder:
-```shell
-cp .examples/_config_example.yaml config/config.yaml
-```
-
-The above command will create a new file in `config/config.yaml`. You can adjust the `config.yaml` to configure your `project` and the workflow execution.
-
-> **TIPS** - **`bgcflow_wrapper`** equivalent
->
-> ```bash
-> bgcflow init --bgcflow_dir bgcflow
-> ```
-
-#### 2.2 Configure your project
-##### 2.2.1 PEP Format
-As of BGCFlow version `>=0.4.0`, projects are now configured as a [Portable Encapsulated Project (PEP)](http://pep.databio.org/en/latest/). In the main `config/config.yaml`, each `project` starts with "`-`" and the variable `name` which points to a PEP config file.
-
-```yaml
-projects:
-  - name: .examples/_pep_example/project_config.yaml
-```
 See [project_config.yaml](.examples/_pep_example/project_config.yaml) for an example of a PEP formatted project.
 
-> **TIPS** - Initiate a project using **`bgcflow_wrapper`**:
->
-> ```bash
-> bgcflow init --project MY_PROJECT --bgcflow_dir bgcflow
-> ```
 
-##### 2.2.1 BGCFlow Format
-A project can also be configured as previously described in BGCFlow version `<=0.3.3`. In the main `config/config.yaml`, each `project` starts with "`-`" and must contain the name of your project (`name`), the location of the sample file (`samples.csv`), and a rule configuration file (`project_config.csv`):
+[`project_config.yaml`](.examples/_genome_project_example/project_config.yaml) to `TRUE` or `FALSE`:
 
-```yaml
-projects:
-  - name: example
-    samples: .examples/_genome_project_example/samples.csv
-    rules: .examples/_genome_project_example/project_config.yaml
-```
-Note that the location of the sample file and the rule configuration file is relative to your `bgcflow` directory.
-
-Ideally, you can organize a project as a set of genomes from a certain clade (pangenome).
-
-See [further configuration](#further-configuration) for more details.
-
-#### 2.2 Setting Up Your Samples Information
+## Configuring the samples table
 The variable `sample_table` (PEP) or `samples` denote the location of your `.csv` file which specifies the genomes to analyze. Note that you can name the file anything as long as you define it in the `config.yaml`.
 
 Example: `samples.csv`
