@@ -1,5 +1,46 @@
-![Alt text](assets/01-Setting-Project-Configurations.png "BGCFlowWrapper")
+As many other Snakemake workflow, BGCFlow find information about the input and workflow setting inside the `config/` folder. This folder will have a `.yaml` file with the workflow configurations and metadata, which also points to the `samples` table containing the input paths.
+# Using `bgcflow init` to get example configs
+To load an example configuration, run this wrapper command:
+```bash
+bgcflow init
+```
+> **Note**: You should run this command inside the BGCFlow directory or use the arguments `--bgcflow_dir <my BGCFlow folder>`
 
+More about the `init` command:
+```bash
+Usage: bgcflow init [OPTIONS]
+
+  Create projects or initiate BGCFlow config from template. Use --project to
+  create a new BGCFlow project.
+
+  Usage: bgcflow init --> check current directory for existing config dir. If
+  not found, generate from template. bgcflow init --project <TEXT> -->
+  generate a new BGCFlow project in the config directory.
+
+Options:
+  --bgcflow_dir TEXT      Location of BGCFlow directory. (DEFAULT: Current
+                          working directory)
+  --project TEXT          Initiate a new BGCFlow project. Insert project name:
+                          `bgcflow init --project <TEXT>`
+  --use_project_pipeline  Generate pipeline selection template in PEP file
+                          instead of using Global pipelines. Use with
+                          `--project` option.
+  --prokka_db TEXT        Path to custom reference file. Use with `--project`
+                          option.
+  --gtdb_tax TEXT         Path to custom taxonomy file. Use with `--project`
+                          option.
+  --samples_csv TEXT      Path to samples file. Use with `--project` option.
+  -h, --help              Show this message and exit.
+```
+![Alt text](assets/01-Setting-Project-Configurations.png "BGCFlowWrapper")
+# Global vs Project-specific Configuration
+```bash
+config/
+├── config.yaml # --> GLOBAL CONFIGURATION FILE
+└── lactobacillus_delbruecki
+    ├── project_config.yaml # --> PROJECT CONFIGURATION FILE
+    └── samples.csv
+```
 ### Step 2: Configure the workflow
 Configure the workflow according to your needs by editing the files in the `config/` folder.
 

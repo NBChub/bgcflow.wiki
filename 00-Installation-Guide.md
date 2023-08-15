@@ -75,7 +75,11 @@ Follow the steps below to get BGCFlow set up on your machine.
 - Run the following command to clone the BGCFlow repository to your chosen destination:
 
 ```bash
+# clone repository locally
 bgcflow clone <my BGCFlow folder>
+
+# move to the cloned repository
+cd <my BGCFlow folder>
 ```
 
 - Replace <my BGCFlow folder> with the path to your desired destination directory.
