@@ -1,1 +1,30 @@
 ![Alt text](assets/03-Building-and-Serving-Reports.png "TITLE")
+
+# Building a Markdown Report of the results
+Once the snakemake job is finished, we can build a Documentation style report using MKDocs. The reports will be generated from several pipeline-specific Jupyter Notebooks, which is converted into Markdown report. 
+
+The report can be generated using the command `bgcflow build report`.
+The report will be located in `data/processed/<MY PROJECT>/docs/`.
+
+Note that even if some of the jobs are not completed, you can still build a report for already finished jobs.
+
+More about the `build` command:
+```bash
+$ bgcflow build --help
+Usage: bgcflow build [OPTIONS] {report|database}
+
+  Build Markdown report or use dbt to build DuckDB database.
+
+  bgcflow build "report" will generate a Markdown report from the Jupyter
+  notebook.
+
+  bgcflow build "database" will use dbt to build a DuckDB database from the
+  BGCFlow results.
+
+Options:
+  -n, --dryrun         Test run.
+  -c, --cores INTEGER  Use at most N CPU cores/jobs in parallel. (DEFAULT: 8)
+  --bgcflow_dir TEXT   Location of BGCFlow directory. (DEFAULT: Current
+                       working directory.)
+  -h, --help           Show this message and exit.
+```

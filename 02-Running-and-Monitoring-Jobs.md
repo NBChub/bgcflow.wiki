@@ -103,3 +103,27 @@ Once the job is finished, the monitoring server will also be closed. To avoid th
 ```
 bgcflow serve --panoptes
 ```
+
+The command `bgcflow serve` is a utility tool serving various servers that we will explore in the next section.
+```bash
+$ bgcflow serve --help
+Usage: bgcflow serve [OPTIONS]
+
+  Serve static HTML report or other utilities (Metabase, etc.).
+
+Options:
+  --port_markdown INTEGER  Port to use. (DEFAULT: 8001)
+  --port_panoptes INTEGER  Port to use. (DEFAULT: 8001)
+  --file_server TEXT       Port to use for fileserver. (DEFAULT:
+                           http://localhost:8002)
+  --bgcflow_dir TEXT       Location of BGCFlow directory. (DEFAULT: Current
+                           working directory)
+  --metabase               Run Metabase server at http://localhost:3000.
+                           Requires Java to be installed. See:
+                           https://www.metabase.com/docs/latest/installation-
+                           and-operation/java-versions
+  --panoptes               Run Panoptes server to monitor workflow at
+                           http://localhost:5000
+  --project TEXT           Name of the project. (DEFAULT: all)
+  -h, --help               Show this message and exit.
+```
