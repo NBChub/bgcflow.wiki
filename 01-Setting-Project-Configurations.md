@@ -34,13 +34,29 @@ Options:
 ```
 ![Alt text](assets/01-Setting-Project-Configurations.png "BGCFlowWrapper")
 # Global vs Project-specific Configuration
+BGCFlow have two different configuration levels, global and project-specific. Both are defined as a `.yaml` format and structured like below:
 ```bash
 config/
 ├── config.yaml # --> GLOBAL CONFIGURATION FILE
-└── lactobacillus_delbruecki
+└── project_1
     ├── project_config.yaml # --> PROJECT CONFIGURATION FILE
     └── samples.csv
 ```
+
+## Global configuration
+The global configuration is defined in the `config.yaml` under the `config` folder. It's function is to:
+- List projects that should be run in the main workflow and subworkflows
+- Set up default pipelines/rules that will be run for all projects
+- Locate the `resources` path
+- Manage other settings that applies to all projects
+## Project-specific configuration
+Project specific configuration is a `.yaml` file defined in a `PEP` format, and can be put inside each project folder. It's function is to:
+- Define a project id
+- Give project description and metadata
+- Locate the `samples` table containing a list of the inputs for each project
+- Add additional information for the workflow run, such as custom `taxonomic assignment` or `custom reference gene annotation`
+- Define pipelines/rules to run for a particular project. This will override and ignore the pipelines/rules defined in the global configuration.
+
 ### Step 2: Configure the workflow
 Configure the workflow according to your needs by editing the files in the `config/` folder.
 
