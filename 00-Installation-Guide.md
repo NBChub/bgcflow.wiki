@@ -5,6 +5,21 @@
 ## Operating System
 BGCFlow is currently tested on Linux (specifically Ubuntu 22). Running BGCFlow on Windows or Mac might lead to some dependency error in the pipeline.
 
+## `gcc`
+Before running BGCFlow, it is important to ensure that you have `gcc` installed on your system. `gcc` is required to compile some of the software packages used by BGCFlow. To check if `gcc` is installed on your system, you can run the following command in your terminal:
+
+```bash
+gcc --version
+```
+
+If `gcc` is not installed, you can install it using your system's package manager. For example, on Ubuntu, you can install `gcc` using the following command:
+
+```bash
+sudo apt-get install build-essential
+```
+
+On other systems, you may need to use a different package manager or download `gcc` from the official website. Once `gcc` is installed, you can proceed with running BGCFlow.
+
 ## Conda Package Manager
 To use BGCFlow, it is required to have either Conda or Mamba package manager installed on your system. We recommend to use [Mamba](https://github.com/mamba-org/mamba), which performs much faster in solving dependencies.  In case you don’t use [Mambaforge](https://github.com/conda-forge/miniforge#mambaforge) you can always install [Mamba](https://github.com/mamba-org/mamba) into any other Conda-based Python distribution with:
 
