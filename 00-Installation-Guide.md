@@ -5,7 +5,40 @@
 ## Operating System
 BGCFlow is currently tested on Linux (specifically Ubuntu 22). Running BGCFlow on Windows or Mac might lead to some dependency error in the pipeline.
 
-## `gcc`
+## Disk Space
+BGCFlow requires different tools and database to be downloaded locally. Depending on which pipelines are set to run, it can take up as much as 201 GB of disk space for the `resources`. We recommend to only use the `GTDBtk` and `EggNOG` annotation pipelines when required as they take up the most space. Details follow:
+```bash
+$ (cd resources/ && du -h --max-depth 1 | sort -hr)
+82G     ./gtdbtk
+62G     ./eggnog_db
+44G     ./bigslice
+8.0G    ./antismash7_db
+3.4G    ./BiG-SCAPE
+1.4G    ./checkm
+750M    ./arts
+404M    ./metabase
+276M    ./automlst-simplified-wrapper-main
+35M     ./deeptfactor
+17M     ./mibig
+201G    
+```
+However, the exact amount of disk space required will depend on the size of the input data and the number of samples being processed. This is for example the disk space usage for the `Lactobacillus_delbrueckii` project with 4 genomes and all pipelines enabled except `GTDBtk` and `EggNOG`:
+```bash
+$ du -h --max-depth 1 | sort -hr
+57G     ./resources
+23G     ./.snakemake
+794M    ./data
+66M     ./logs
+52M     ./.git
+16M     ./workflow
+9.9M    ./.tests
+384K    ./.examples
+12K     ./config
+8.0K    ./.github
+81G     .
+```
+
+## `gcc` Compiler
 Before running BGCFlow, it is important to ensure that you have `gcc` installed on your system. `gcc` is required to compile some of the software packages used by BGCFlow. To check if `gcc` is installed on your system, you can run the following command in your terminal:
 
 ```bash
