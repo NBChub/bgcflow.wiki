@@ -42,3 +42,8 @@ $ bgcflow serve
 
  - Use bgcflow serve -h, --help for more information.
  ```
+
+To serve the report from example project
+```bash
+bgcflow serve --project Lactobacillus_delbrueckii
+```
