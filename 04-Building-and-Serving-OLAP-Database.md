@@ -4,11 +4,7 @@ BGCFlow integrates various bionformatic tools for the analysis of genomes and BG
 
 This step will generate:
 - Parquet tables, located in `data/processed/<PROJECT NAME>/data_warehouse/`
-- DuckDB SQL database, located in `data/processed/<PROJECT NAME>/dbt_as_<ANTISMASH_VERSION>/duckdb.db`
-
-
-<iframe src="https://drive.google.com/file/d/1_zUQALkE8viaVPghDZAAEXwy_Pb3SOMD/preview" width="640" height="480" allow="autoplay"></iframe>
-
+- DuckDB SQL database, located in `data/processed/<PROJECT NAME>/dbt/antiSMASH_<ANTISMASH_VERSION>/duckdb.db`
 
 # Exploring the Knowledgebase with Metabase
 ![Alt text](assets/04-Building-and-Serving-OLAP-Database-01.png "TITLE")
