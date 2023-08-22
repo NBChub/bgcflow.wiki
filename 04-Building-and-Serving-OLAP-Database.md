@@ -6,6 +6,10 @@ This step will generate:
 - Parquet tables, located in `data/processed/<PROJECT NAME>/data_warehouse/`
 - DuckDB SQL database, located in `data/processed/<PROJECT NAME>/dbt_as_<ANTISMASH_VERSION>/duckdb.db`
 
+
+<iframe src="https://drive.google.com/file/d/1_zUQALkE8viaVPghDZAAEXwy_Pb3SOMD/preview" width="640" height="480" allow="autoplay"></iframe>
+
+
 # Exploring the Knowledgebase with Metabase
 ![Alt text](assets/04-Building-and-Serving-OLAP-Database-01.png "TITLE")
 For interactive exploration and visualization of the tables, BGCFlow utilizes Metabase, a popular business analytics platform.
