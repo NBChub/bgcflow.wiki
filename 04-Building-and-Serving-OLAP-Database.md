@@ -16,7 +16,8 @@ To run metabase, run:
 bgcflow serve --metabase
 ```
 
-If you are running Metabase for the first time, you will be given a default admin id and password. Please change this once you access the admin panel of Metabase.
+If you are running Metabase for the first time, you will be given a default admin id and password. Please change this once you access the admin panel of Metabase. Note that this password will only shown once!
+
 ```bash
 $ bgcflow serve --metabase
 (cd resources/metabase && java -Xms2g -Xmx8g -DMB_SETUP_TOKEN=ad0fb086-351b-4fa5-a17e-76282d2c9753 -jar metabase_v0.46.2.jar)
