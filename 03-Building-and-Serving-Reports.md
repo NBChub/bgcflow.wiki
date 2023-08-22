@@ -47,3 +47,11 @@ To serve the report from example project
 ```bash
 bgcflow serve --project Lactobacillus_delbrueckii
 ```
+
+![image](https://github.com/NBChub/bgcflow/assets/17520029/292e569b-102c-4fdf-896c-c1df55aa9595)
+![image](https://github.com/NBChub/bgcflow/assets/17520029/d73bbb60-92bb-41fe-a0b9-561f88418f56)
+![image](https://github.com/NBChub/bgcflow/assets/17520029/70559d5c-4dad-4162-ab3a-ae765471fe4e)
+![image](https://github.com/NBChub/bgcflow/assets/17520029/44376352-fec4-4b4f-ae5f-206053e15bca)
+![image](https://github.com/NBChub/bgcflow/assets/17520029/acf28078-aa00-4a9c-aadc-9bb7aa87018e)
+
+
