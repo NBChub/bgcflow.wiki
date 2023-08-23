@@ -38,11 +38,8 @@ Press q to quit Metabase server:
 ```
 This will start a Metabase server with DuckDB plugin that is served in http://localhost:3000. Follow the Metabase documentation to load and explore the data.
 
-![image](https://github.com/NBChub/bgcflow/assets/17520029/09f105b8-ef66-4005-a724-d52201bd0d97)
+
 ![image](https://github.com/NBChub/bgcflow/assets/17520029/9c7b8c81-4220-44a8-af5e-cfeb9a6a4efe)
-![image](https://github.com/NBChub/bgcflow/assets/17520029/4f04347b-10af-4567-9f96-247686c30896)
-![image](https://github.com/NBChub/bgcflow/assets/17520029/e290a419-5c48-4568-8265-0eb85e60c3d0)
-![image](https://github.com/NBChub/bgcflow/assets/17520029/ac335c7e-650d-41a6-becc-6ea326eba693)
 ![image](https://github.com/NBChub/bgcflow/assets/17520029/d84ca475-2831-44b0-bf21-a571c976dd90)
 ![image](https://github.com/NBChub/bgcflow/assets/17520029/d3c6dc92-f3f8-4818-b4bb-c51c9840307e)
 
@@ -73,3 +70,8 @@ python upload_and_sync_to_metabase.py <project-name> [--bgcflow-dir <bgcflow-dir
 ```bash
 python "workflow/scripts/sync_metabase.py" Lactobacillus_delbrueckii --metabase-http
 ```
+
+![image](https://github.com/NBChub/bgcflow/assets/17520029/09f105b8-ef66-4005-a724-d52201bd0d97)
+![image](https://github.com/NBChub/bgcflow/assets/17520029/4f04347b-10af-4567-9f96-247686c30896)
+![image](https://github.com/NBChub/bgcflow/assets/17520029/e290a419-5c48-4568-8265-0eb85e60c3d0)
+![image](https://github.com/NBChub/bgcflow/assets/17520029/ac335c7e-650d-41a6-becc-6ea326eba693)
