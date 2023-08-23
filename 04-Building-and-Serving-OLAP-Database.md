@@ -51,7 +51,7 @@ The python script `workflow/scripts/sync_metabase.py` will uploads a DuckDB data
 The script can be run from the command line using the following command:
 
 ```bash
-python sync_metabase.py <project-name> [--bgcflow-dir <bgcflow-dir>] [--dbt-dir <dbt-dir>] [--metabase-host <metabase-host>] [--mb-username <mb-username>] [--mb-password <mb-password>] [--dbt-schema <dbt-schema>] [--metabase-database <metabase-database>] [--dbt-database <dbt-database>] [--metabase-http]
+python workflow/scripts/sync_metabase.py <project-name> [--bgcflow-dir <bgcflow-dir>] [--dbt-dir <dbt-dir>] [--metabase-host <metabase-host>] [--mb-username <mb-username>] [--mb-password <mb-password>] [--dbt-schema <dbt-schema>] [--metabase-database <metabase-database>] [--dbt-database <dbt-database>] [--metabase-http]
 ```
 
 ### Arguments
