@@ -1,0 +1,1 @@
+Each rules will generate a log of the run which will be stored in the `logs` folder.
