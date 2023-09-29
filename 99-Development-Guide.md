@@ -1,3 +1,9 @@
+# Adding new rules
+TO DO
+
+# Creating additional workflow
+TO DO
+
 # Pre-commits
 For continuous integration, enable `pre-commit` by:
 ```bash
