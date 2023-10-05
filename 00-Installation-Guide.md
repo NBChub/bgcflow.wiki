@@ -65,7 +65,7 @@ Once you have Conda or Mamba installed, you can create a new environment and ins
 
 ```bash
 # create and activate a new conda environment
-conda create -n bgcflow pip -y
+conda create -n bgcflow -c conda-forge python=3.11 pip openjdk -y
 conda activate bgcflow
 
 # install BGCFlow wrapper
