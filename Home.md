@@ -9,13 +9,15 @@ A quick and easy way to use BGCFlow using [`bgcflow_wrapper`](https://github.com
 
 ```bash
 # create and activate a new conda environment
-conda create -n bgcflow pip -y
+conda create -n bgcflow -c conda-forge python=3.11 pip openjdk -y
 conda activate bgcflow
 
 # install BGCFlow wrapper
 pip install git+https://github.com/NBChub/bgcflow_wrapper.git
-```
 
+# make sure to use bgcflow_wrapper version >= 0.2.7
+bgcflow --version
+```
 2. Deploy and run BGCFlow:
 ```bash
 # Deploy and run BGCFlow
