@@ -48,6 +48,7 @@ gcc --version
 If `gcc` is not installed, you can install it using your system's package manager. For example, on Ubuntu, you can install `gcc` using the following command:
 
 ```bash
+sudo apt update
 sudo apt-get install build-essential
 ```
 
