@@ -134,3 +134,18 @@ rule_parameters:
   gtdbtk:
     ani_screen: TRUE
 ```
+
+## Using GTDB_API Offline mode
+Set use_gtdb_api to False to enter offline mode
+```yaml
+rule_parameters:
+  install_gtdbtk:
+    release: "214.1"
+    release_version: "r214"
+  gtdbtk:
+    ani_screen: FALSE
+  antismash:
+    version: "7" # valid versions: 6, 7
+  use_gtdb_api: FALSE # use GTDB API to get taxonomy information
+```
+This can be combined with giving the project a custom taxonomic assignment from: https://data.gtdb.ecogenomic.org/releases/release214/214.1/bac120_taxonomy_r214.tsv
