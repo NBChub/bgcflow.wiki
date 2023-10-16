@@ -149,3 +149,8 @@ rule_parameters:
   use_gtdb_api: FALSE # use GTDB API to get taxonomy information
 ```
 This can be combined with giving the project a custom taxonomic assignment from: https://data.gtdb.ecogenomic.org/releases/release214/214.1/bac120_taxonomy_r214.tsv
+
+There is a script to reformat this table for BGCFlow. Example usage:
+```bash
+python workflow/scripts/grab_gtdb_tax_table.py --url "https://data.gtdb.ecogenomic.org/releases/release214/214.1/bac120_taxonomy_r214.tsv" --outfile config/Lactobacillus_delbrueckii/bac120_taxonomy_r214.tsv
+```
