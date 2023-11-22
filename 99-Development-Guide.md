@@ -32,16 +32,17 @@ Basically, it's similar to how you add a pipeline to the main workflow, but inst
 # Pre-commits
 For continuous integration, enable `pre-commit` by:
 ```bash
+pip install pre-commit
 pre-commit
 ```
 
 # Unit test
 To run unit test:
 ```bash
+pip install pytest-cov
+pip install alive-progress
 pytest --cov=.tests/unit .tests/unit/
 ```
-
-PS: might need to do `pip install pytest-cov`
 
 # Updating the documentation
 ## Automatically generate table of pipelines
