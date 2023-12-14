@@ -14,6 +14,8 @@ unzip saccharopolyspora_dataset.zip
 
 ## 2. Re-run the dataset using the latest BGCFlow version
 Make necessary changes to the config file, and run bgcflow:
-````
+```bash
 bgcflow run
 ```
+
+Instruction to generate the figures from the manuscript is available at https://github.com/NBChub/saccharopolyspora_manuscript
