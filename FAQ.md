@@ -1,0 +1,3 @@
+## Frequently Asked Questions
+1. I did not ask BGCFlow to run `automlst_wrapper`, but it still runs `automlst_wrapper` when I just run `roary`?
+While running pangenome analysis with Roary does not require the output of automlst, the BGCFlow `roary` pipeline includes additional visualization step which needs the phylogenetic tree build by `automlst_wrapper`. Hence, `automlst_wrapper`is triggered by Snakemake. 
