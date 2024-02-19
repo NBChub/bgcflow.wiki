@@ -68,4 +68,7 @@ rules:
 ### Troubleshooting FAQ
 <details>
 <summary><b>I cannot resume BGCFlow runs because the workflow is locked after I manually ends then run. How do I resume the workflow?</b></summary>
+
+If you're having trouble resuming interrupted runs, it's likely due to Snakemake’s directory locking mechanism. This feature is designed to prevent concurrent access that could compromise the data integrity of ongoing analyses. To unlock the workflow and allow it to resume, you can use the <code>--unlock</code> parameter with Snakemake or use the BGCFlow CLI <code>bgcflow run --unlock</code> (available for <code>bgcflow wrapper</code> version <code>v0.2.6</code> and above). We recommend users to always use the latest release (currently <code>v0.3.5</code>), which is available from PyPi [here](https://pypi.org/project/bgcflow_wrapper/).
+
 </details>
