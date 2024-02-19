@@ -1,9 +1,12 @@
-## Cross pipeline dependency
-### I did not ask BGCFlow to run `automlst_wrapper`, but it still runs `automlst_wrapper` when I just run `roary`?
+### Cross pipeline dependency FAQ
+<details>
+<summary><b>I did not ask BGCFlow to run <code>automlst_wrapper</code>, but it still runs <code>automlst_wrapper</code> when I just run <code>roary</code>?</b></summary>
 While running pangenome analysis with Roary does not require the output of automlst, the BGCFlow `roary` pipeline includes additional visualization step which needs the phylogenetic tree build by `automlst_wrapper`. Hence, `automlst_wrapper`is triggered by Snakemake.
+</details>
 
-## Advanced configurations
-### Can I use genbank files instead of fasta as input?
+### Advanced configurations FAQ
+<details>
+<summary><b>Can I use genbank files instead of fasta as input?</b></summary>
 Yes, to utilize genbank files as inputs, add the variable `input_type` in the project configuration file.
 
 You can find the project configuration file under the config folder:
@@ -29,7 +32,10 @@ rules:
   seqfu: TRUE
 ...
 ```
-### Can I specify a custom location for my input files?
+</details>
+
+<details>
+<summary><b>Can I specify a custom location for my input files?</b></summary>
 Yes, there are several ways to speficy a specific input location or directory of the custom input files.
 
 1. add the variable `input_folder` in the project configuration file.
@@ -57,3 +63,9 @@ rules:
   seqfu: TRUE
 ...
 ```
+</details>
+
+### Troubleshooting FAQ
+<details>
+<summary><b>I cannot resume BGCFlow runs because the workflow is locked after I manually ends then run. How do I resume the workflow?</b></summary>
+</details>
