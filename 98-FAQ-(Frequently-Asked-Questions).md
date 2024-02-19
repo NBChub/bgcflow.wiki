@@ -72,3 +72,20 @@ rules:
 If you're having trouble resuming interrupted runs, it's likely due to Snakemake’s directory locking mechanism. This feature is designed to prevent concurrent access that could compromise the data integrity of ongoing analyses. To unlock the workflow and allow it to resume, you can use the <code>--unlock</code> parameter with Snakemake or use the BGCFlow CLI <code>bgcflow run --unlock</code> (available for <code>bgcflow wrapper</code> version <code>v0.2.6</code> and above). We recommend users to always use the latest release (currently <code>v0.3.5</code>), which is available from PyPi [here](https://pypi.org/project/bgcflow_wrapper/).
 
 </details>
+
+<details>
+<summary><b>I cannot run BGCFlow on <code>tmux</code>. I got this error: <code>subprocess.CalledProcessError: Command 'conda info --json' returned non-zero exit status 127</code>?</b></summary>
+
+This error typically occurs when `tmux` doesn't load all the path variables from your `.bashrc` file correctly. The `conda info --json` command is failing because it can't find the `conda` command in the system's `PATH`.
+
+The `.bashrc` file is a script that runs every time you open a new terminal session. It's used to configure your shell, including setting up path variables. When you run `tmux`, it starts a new shell, but it doesn't necessarily run the `.bashrc` script, depending on your configuration.
+
+To resolve this issue, you can instruct `tmux` to source the `.bashrc` file every time it starts a new shell. This can be done by adding the following line to your .`tmux.conf` file:
+```
+set -g default-command "source ~/.bashrc; bash"
+```
+This line sets the default command for new shells in tmux to first source the `.bashrc` file (which loads your path variables), and then start a new bash shell. After adding this line, tmux should be able to find the conda command, and you should be able to run `BGCFlow` without encountering the error.
+
+Remember to replace `~/.bashrc` and `.tmux.conf` with the actual paths to these files on your system if they are located elsewhere.
+
+</details>
