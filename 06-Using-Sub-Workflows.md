@@ -1,3 +1,24 @@
+### Available sub workflows
+Sub workflows are Snakefiles that can be run on top of the main workflow in BGCFlow. All available workflows can be shown using `bgcflow run -h`. This subworfklows can be executed by running:
+
+```bash
+bgcflow run --workflow {workflow name or Snakefile}
+```
+
+As of `bgcflow_wrapper` `v0.3.5`, these subworkflows are officially included:
+- **BGC**: Do comparative BGC analytics of selected antiSMASH BGC regions
+- **Database**: Build a `duckdb` database. Same as running `bgcflow build database`
+- **Report**: Build a `Jupyter` notebook markdown reports. Same as running `bgcflow build report`
+- **Metabase**: Serve a Metabase server. Same as running `bgcflow serve --metabase`
+- **lsagbc**: Run a population genetic analysis using `lsabgc-easy` pipeline
+- **ppanggolin**: Build a graph based pangenome and identify region of genome plasticity
+
+Additional subworkflows that will be included in `bgcflow` `v0.8.2`:
+- **Alleleome**: Run [Core-Alleleome](https://github.com/anpanche/Core-Alleleome) to explore and analyze natural sequence variations within the Open Reading Frames (ORFs) of alleles of core genes in a species' pan-genome, both at the amino acid and nucleotide levels [(Archana S. Harke et al., 2023)](https://doi.org/10.1101/2023.09.22.558971). This can be run by providing the path to the Snakefile:
+```bash
+bgcflow run --workflow workflow/Alleleome
+```
+
 ### Running a comparative BGC workflows
 This feature is used when you have a selection of AntiSMASH BGC regions that you want to compare. You might want to run this after finishing the main workflow
 1. Make a new project folder in config/<project_name> for that particular BGCs. You can see the example config format here:  https://github.com/NBChub/bgcflow/tree/dev-0.6.1/.examples/lanthipeptide
