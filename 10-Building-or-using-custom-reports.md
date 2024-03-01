@@ -3,10 +3,12 @@ As mentioned in the previous [chapter](https://github.com/NBChub/bgcflow/wiki/03
 
 Custom reports let you focus on the BGC aspects most relevant to your work. Whether you're interested in specific types of natural products, comparing BGCs across species, or uncovering new BGCs, custom reports provide the tools you need to dig deeper into your data. And what's more important, is that you can share it the resulting report with your colleagues or community and make it reproducible.
 
+BGCFlow custom reports were inspired by the article [**Reproducible Reports with MkDocs**](https://timvink.nl/blog/reproducible-reports-with-mkdocs/) by [Tim Vink](https://timvink.nl/about/). Under the hood, it combines [Jupyter Notebook](https://jupyter.org/) and [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/).
+
 # Getting Started with Custom Reports
 We have prepared a detailed tutorial that walks you through the process of creating a custom report focused on identifying unique polyketide BGCs. This tutorial serves as an excellent starting point for learning how to leverage BGCFlow for your custom analyses.
 
-You can access the tutorial at: [Unique Polyketides Tutorial](http://localhost:8001/unique_polyketides/)
+**You can access the tutorial at: [Unique Polyketides Tutorial](http://localhost:8001/unique_polyketides/)**
 
 This tutorial will guide you through the steps of generating a custom report, from data preparation to simple analysis of BGC filtering and prioritization.
 
