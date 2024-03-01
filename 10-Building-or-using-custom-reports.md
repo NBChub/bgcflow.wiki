@@ -8,7 +8,7 @@ BGCFlow custom reports were inspired by the article [**Reproducible Reports with
 ## Getting Started with Custom Reports
 We have prepared a detailed tutorial that walks you through the process of creating a custom report focused on identifying unique polyketide BGCs. This tutorial serves as an excellent starting point for learning how to leverage BGCFlow for your custom analyses.
 
-**You can access the tutorial at: [Unique Polyketides Tutorial](http://localhost:8001/unique_polyketides/)**
+**You can access the tutorial at: [Unique Polyketides Tutorial](https://nbchub.github.io/bgcflow_report_demo/unique_polyketides/)**
 
 This tutorial will guide you through the steps of generating a custom report, from data preparation to simple analysis of BGC filtering and prioritization.
 
