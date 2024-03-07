@@ -1,3 +1,19 @@
+### Scope and Limitation FAQ
+<details>
+<summary><b>How do I use BGCFlow to run large number of genomes?</b></summary>
+
+The upper limit of the number of genomes that BGCFlow can handle primarily depends on the computational resources available. In our experience, to handle ~100-1000 bacterial genomes, a Linux machine with 16 CPU and 64 GB RAM is sufficient.
+
+Nevertheless, there are several factors to consider when scaling up:
+* **Computational Resources**: The upper limit of genome analysis capacity is largely determined by the specifications of the machine or computing environment used. More powerful hardware can handle larger datasets more efficiently.
+* **High-Performance Computing (HPC) Support**: For projects involving thousands of genomes, BGCFlow is designed to be compatible with HPC environments. It can be run on HPC systems using SLURM by leveraging Snakemake profiles, which allows for efficient distribution of computational tasks across multiple nodes.
+* **Clustering Approach**: The choice of clustering approach can significantly impact the scalability of genome analysis. BiG-SCAPE, for example, performs pairwise comparisons, leading to an exponential increase in computational demand as the number of genomes increases. A more scalable approach is to use BiG-SLICE to identify clusters of interest initially and then apply BiG-SCAPE for detailed analysis on a selected subset of genomes.
+* **Technical Considerations**:
+  * **Snakemake Limitations**: One limitation is the creation of the Directed Acyclic Graph (DAG), which can become slow with very large numbers of tasks. This issue can be mitigated by dividing the workflow into smaller batches.
+  * **Database Handling**: As the number of genomes increases, the choice of database technology becomes crucial and using the provided Jupyter notebook templates might not be the right tool for this type of analysis. This is one of the reason why we incorporate Metabase, which can be connected to most of the modern databases system for efficient analytics and visualization While the native database chosen for BGCFlow is duckdb (which is still capable of handling 1 million rows of data), larger projects may benefit from using production level database such as PostgreSQL.
+
+</details>
+
 ### Cross pipeline dependency FAQ
 <details>
 <summary><b>I did not ask BGCFlow to run <code>automlst_wrapper</code>, but it still runs <code>automlst_wrapper</code> when I just run <code>roary</code>?</b></summary>
