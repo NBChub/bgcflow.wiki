@@ -8,12 +8,12 @@ BGCFlow custom reports were inspired by the article [**Reproducible Reports with
 ## Getting Started with Custom Reports
 We have prepared a detailed tutorial that walks you through the process of creating a custom report focused on identifying unique polyketide BGCs. This tutorial serves as an excellent starting point for learning how to leverage BGCFlow for your custom analyses.
 
-**How to setup custom analysis tutorial: [Unique Polyketides Tutorial](https://nbchub.github.io/bgcflow_report_demo/unique_polyketides/)**
+The tutorial is available here: [**custom_reports**](https://nbchub.github.io/bgcflow_report_demo/custom_tutorial/)
 
-This tutorial will guide you through the steps of generating a custom report, from data preparation to simple analysis of BGC filtering and prioritization.
+The tutorial consists of two parts:
+1. **[Using Tables to Filter and Identify Unique Polyketide BGCs](https://nbchub.github.io/bgcflow_report_demo/custom_tutorial/#tutorial-1-using-tables-to-filter-and-identify-unique-polyketide-bgcs)**: This tutorial will guide you through the steps of generating a custom report, from data preparation to simple analysis of BGC filtering and prioritization.
 
-**Integrating results from different tools: [Integrated Network and Prioritization Tutorial](https://nbchub.github.io/bgcflow_report_demo/integrated_network/)**
-
+2. **[Exploring Integrated Network](https://nbchub.github.io/bgcflow_report_demo/custom_tutorial/#tutorial-2-exploring-integrated-network)**:
 The second tutorial gives a how to guide for an integrated analysis utilizing networks of knowledge bases from different tools: `BiG-SCAPE`, `antiSMASH KnownClusterBlast`, `BiG-FAM` database query, and `ARTS2`.
 
 ## A Real Example Project ‐ Saccharopolyspora Dataset
