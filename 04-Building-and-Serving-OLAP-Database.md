@@ -92,3 +92,21 @@ bgcflow sync Lactobacillus_delbrueckii
 ![image](https://github.com/NBChub/bgcflow/assets/17520029/4f04347b-10af-4567-9f96-247686c30896)
 ![image](https://github.com/NBChub/bgcflow/assets/17520029/e290a419-5c48-4568-8265-0eb85e60c3d0)
 ![image](https://github.com/NBChub/bgcflow/assets/17520029/ac335c7e-650d-41a6-becc-6ea326eba693)
+
+## Uploading your data to Motherduck
+You can also upload the generated database to [Motherduck](https://motherduck.com/).
+
+```bash
+python workflow/scripts/motherduck.py -h
+usage: motherduck.py [-h] [--database_name DATABASE_NAME] database_path
+
+Upload a local DuckDB database to a remote DuckDB database.
+
+positional arguments:
+  database_path         The path to the local DuckDB database.
+
+options:
+  -h, --help            show this help message and exit
+  --database_name DATABASE_NAME
+                        The name of the remote database to create or replace. Default is "bgcflow".
+```
